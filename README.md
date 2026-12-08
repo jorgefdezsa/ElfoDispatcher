@@ -2,6 +2,8 @@
 
 Subes la foto de una carta con regalos, o pegas su texto, y un modelo de **Foundry** la lee y **Santa responde con voz** (Azure Speech).
 
+![Pantalla principal de Santa lee tu carta, en móvil](docs/screenshot.png)
+
 ```
 React + TypeScript (web/)  ──►  Backend Node + TypeScript (server/)  ──►  Foundry (lee la carta)
                           └──────────────────►  Azure Speech (voz de Santa, MP3)
