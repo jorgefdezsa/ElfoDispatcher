@@ -1,0 +1,53 @@
+swagger: "2.0"
+info:
+  title: Santa Claus API
+  description: Lee la carta de un niño con un modelo de Foundry y devuelve la respuesta de Santa.
+  version: "1.0"
+host: 10lj5qc6-3001.uks1.devtunnels.ms   # URL pública del túnel (sin https://). Cambia si reinicias el túnel
+basePath: /
+schemes:
+  - https
+consumes:
+  - application/json
+produces:
+  - application/json
+paths:
+  /api/santa/leer:
+    post:
+      operationId: leer_carta
+      summary: Lee una carta ya subida y devuelve el texto de Santa
+      description: >
+        Recibe el cartaId de una carta subida previamente y devuelve
+        la respuesta de Santa lista para locutar.
+      parameters:
+        - name: body
+          in: body
+          required: true
+          schema:
+            type: object
+            required:
+              - cartaId
+            properties:
+              cartaId:
+                type: string
+                description: Identificador devuelto al subir la carta
+      responses:
+        "200":
+          description: Respuesta de Santa
+          schema:
+            type: object
+            properties:
+              texto:
+                type: string
+                description: Texto de Santa para decir en voz alta
+              mock:
+                type: boolean
+        "404":
+          description: Carta no encontrada o caducada
+securityDefinitions:
+  apiKey:
+    type: apiKey
+    in: header
+    name: x-api-key
+security:
+  - apiKey: []

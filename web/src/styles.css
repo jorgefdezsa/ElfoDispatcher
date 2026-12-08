@@ -1,0 +1,285 @@
+:root {
+  --rojo: #b3202a;
+  --rojo-oscuro: #8c1820;
+  --verde: #1f5f3f;
+  --crema: #fff8ec;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #2b2b2b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #24457c 0%, #4a77c0 55%, #a9c4f2 100%) fixed;
+}
+
+.app {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 2rem 1rem 26rem;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+header {
+  text-align: center;
+  color: var(--crema);
+}
+
+header h1 {
+  margin: 0 0 0.25rem;
+  font-size: 2.2rem;
+}
+
+header p {
+  margin: 0;
+  opacity: 0.9;
+}
+
+.aviso {
+  margin: 0;
+  padding: 0.6rem 0.9rem;
+  background: #ffe9a8;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+.zona {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 220px;
+  padding: 1rem;
+  background: var(--crema);
+  border: 3px dashed var(--rojo);
+  border-radius: 16px;
+  text-align: center;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.zona input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.zona img {
+  max-width: 100%;
+  max-height: 340px;
+  border-radius: 8px;
+}
+
+.boton,
+.secundario {
+  border: none;
+  border-radius: 999px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0.9rem 1.5rem;
+}
+
+.boton {
+  background: var(--rojo);
+  color: white;
+}
+
+.boton:hover:not(:disabled) {
+  background: var(--rojo-oscuro);
+}
+
+.boton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.secundario {
+  background: transparent;
+  color: var(--rojo);
+  border: 2px solid var(--rojo);
+  font-size: 0.95rem;
+  padding: 0.5rem 1rem;
+  align-self: flex-start;
+}
+
+.respuesta {
+  background: var(--crema);
+  border-radius: 16px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.respuesta h2 {
+  margin: 0;
+  color: var(--rojo);
+}
+
+.respuesta p {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.5;
+}
+
+.respuesta audio {
+  width: 100%;
+}
+
+.error {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  background: #ffd7d7;
+  color: #7a0b0b;
+  border-radius: 8px;
+}
+
+.pestanas {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.pestana {
+  flex: 1;
+  padding: 0.7rem 1rem;
+  border: 2px solid var(--crema);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--crema);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pestana.activa {
+  background: var(--crema);
+  color: var(--rojo);
+}
+
+.pestana:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.texto-carta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  align-items: flex-end;
+}
+
+.texto-carta textarea {
+  width: 100%;
+  min-height: 220px;
+  padding: 1rem;
+  border: 3px solid var(--rojo);
+  border-radius: 16px;
+  background: var(--crema);
+  font: inherit;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.texto-carta small {
+  color: var(--crema);
+  opacity: 0.85;
+}
+
+.modo {
+  display: block;
+  margin-top: 0.35rem;
+  opacity: 0.7;
+  font-size: 0.8rem;
+}
+
+/* Reno fijo abajo; los bordes se difuminan para fundirse con el fondo azul */
+.reno {
+  position: fixed;
+  bottom: 4rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 420px;
+  height: 420px;
+  z-index: 0;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(closest-side at 50% 50%, #000 62%, transparent 100%);
+  mask-image: radial-gradient(closest-side at 50% 50%, #000 62%, transparent 100%);
+}
+
+/* Nieve: dos capas de copos con distinto tamaño y velocidad, solo con CSS */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background-repeat: repeat;
+}
+
+body::before {
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+    radial-gradient(2px 2px at 90px 120px, #fff, transparent),
+    radial-gradient(3px 3px at 160px 60px, #fff, transparent),
+    radial-gradient(2px 2px at 230px 200px, #fff, transparent),
+    radial-gradient(3px 3px at 300px 90px, #fff, transparent),
+    radial-gradient(2px 2px at 60px 260px, #fff, transparent),
+    radial-gradient(2px 2px at 340px 300px, #fff, transparent),
+    radial-gradient(3px 3px at 190px 340px, #fff, transparent);
+  background-size: 400px 400px;
+  opacity: 0.9;
+  animation: nieve-a 14s linear infinite;
+}
+
+body::after {
+  background-image:
+    radial-gradient(4px 4px at 50px 80px, #fff, transparent),
+    radial-gradient(5px 5px at 210px 40px, #fff, transparent),
+    radial-gradient(4px 4px at 340px 170px, #fff, transparent),
+    radial-gradient(5px 5px at 120px 250px, #fff, transparent),
+    radial-gradient(4px 4px at 280px 330px, #fff, transparent);
+  background-size: 500px 500px;
+  opacity: 0.75;
+  animation: nieve-b 9s linear infinite;
+}
+
+@keyframes nieve-a {
+  from { background-position: 0 0; }
+  to { background-position: 0 400px; }
+}
+
+@keyframes nieve-b {
+  from { background-position: 0 0; }
+  to { background-position: 0 500px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  body::after {
+    animation: none;
+  }
+}
+
+/* Móvil: reno más pequeño y menos hueco inferior; el escritorio no cambia */
+@media (max-width: 600px) {
+  .reno {
+    width: min(240px, 58vw);
+    height: min(240px, 58vw);
+    bottom: 1rem;
+  }
+  .app {
+    padding-bottom: 15rem;
+  }
+}
