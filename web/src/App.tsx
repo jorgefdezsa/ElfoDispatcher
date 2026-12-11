@@ -217,7 +217,12 @@ export default function App() {
           </button>
         </section>
       )}
-    <img className="reno" src="/reno.gif" alt="" aria-hidden="true" />
+    <img
+      className={`reno${texto ? " reno--oculto" : ""}`}
+      src="/reno.gif"
+      alt=""
+      aria-hidden="true"
+    />
     </main>
   );
 }
