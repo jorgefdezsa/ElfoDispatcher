@@ -215,6 +215,12 @@ header p {
   pointer-events: none;
   -webkit-mask-image: radial-gradient(closest-side at 50% 50%, #000 62%, transparent 100%);
   mask-image: radial-gradient(closest-side at 50% 50%, #000 62%, transparent 100%);
+  transition: opacity 0.4s ease;
+}
+
+/* Con la respuesta de Santa en pantalla el reno se oculta */
+.reno--oculto {
+  opacity: 0;
 }
 
 /* Nieve: dos capas de copos con distinto tamaño y velocidad, solo con CSS */
