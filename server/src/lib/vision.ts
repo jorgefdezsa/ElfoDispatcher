@@ -7,13 +7,31 @@ export const MOCK_TEXT =
   "Voy a hablar con mis elfos para ver qué podemos hacer. " +
   "¡Portaos bien y nos vemos en Nochebuena!";
 
+/** Lo que dice Santa cuando el guardrail de Foundry bloquea la carta (p. ej. armas). */
+export const TEXTO_BLOQUEADO =
+  "¡Feliz Navidad, amigo! Esta carta tiene algo que no puedo traer. " +
+  "A Santa no le gustan las armas ni los regalos para hacer daño. " +
+  "Pídeme otro regalo bonito y haré todo lo posible con mis elfos. " +
+  "¡Portaos bien y nos vemos en Nochebuena!";
+
+/** ¿Es un rechazo del filtro de contenido (guardrail) y no un fallo real? */
+export function esBloqueoDeContenido(status: number, cuerpo: string): boolean {
+  return (
+    status === 400 &&
+    /content_filter|ResponsibleAIPolicyViolation/i.test(cuerpo)
+  );
+}
+
 export interface RespuestaSanta {
   texto: string;
   mock: boolean;
 }
 
 interface ChatCompletionResponse {
-  choices?: { message?: { content?: string | null } }[];
+  choices?: {
+    finish_reason?: string | null;
+    message?: { content?: string | null };
+  }[];
 }
 
 export function visionConfigured(): boolean {
@@ -73,9 +91,18 @@ export async function leerCarta(carta: Carta): Promise<RespuestaSanta> {
   });
 
   if (!res.ok) {
-    throw new Error(`Foundry ${res.status}: ${await res.text()}`);
+    const cuerpo = await res.text();
+    // El guardrail rechaza la petición: Santa responde con su mensaje
+    if (esBloqueoDeContenido(res.status, cuerpo)) {
+      return { texto: TEXTO_BLOQUEADO, mock: false };
+    }
+    throw new Error(`Foundry ${res.status}: ${cuerpo}`);
   }
   const data = (await res.json()) as ChatCompletionResponse;
+  // El guardrail también puede cortar la respuesta del modelo
+  if (data.choices?.[0]?.finish_reason === "content_filter") {
+    return { texto: TEXTO_BLOQUEADO, mock: false };
+  }
   const texto = data.choices?.[0]?.message?.content?.trim();
   if (!texto) throw new Error("El modelo no devolvió texto");
   return { texto: quitarRisas(texto), mock: false };
