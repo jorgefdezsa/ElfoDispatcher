@@ -16,6 +16,7 @@ import {
   marcarLeida,
   obtenerCarta,
 } from "./lib/cartas.js";
+import { tipoDeImagen } from "./lib/imagen.js";
 import { leerCarta, visionConfigured } from "./lib/vision.js";
 import { santaSpeak, speechConfigured } from "./lib/tts.js";
 import { manejarMcp, metodoNoPermitido } from "./mcp.js";
@@ -113,10 +114,16 @@ const MAX_TEXTO_CARTA = 3000;
 app.post("/api/cartas", limitar(20), upload.single("carta"), (req, res) => {
   try {
     if (req.file) {
+      // Se usa el tipo real (por los bytes), no el que declara el cliente
+      const mimeType = tipoDeImagen(req.file.buffer);
+      if (!mimeType) {
+        res.status(400).json({ error: "El archivo no es una imagen válida" });
+        return;
+      }
       const cartaId = guardarCarta({
         tipo: "imagen",
         buffer: req.file.buffer,
-        mimeType: req.file.mimetype,
+        mimeType,
       });
       res.json({ cartaId });
       return;
