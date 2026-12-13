@@ -96,7 +96,9 @@ export async function leerCarta(carta: Carta): Promise<RespuestaSanta> {
     if (esBloqueoDeContenido(res.status, cuerpo)) {
       return { texto: TEXTO_BLOQUEADO, mock: false };
     }
-    throw new Error(`Foundry ${res.status}: ${cuerpo}`);
+    // El cuerpo puede traer detalles internos: va al log, no al cliente
+    console.error(`Foundry ${res.status}: ${cuerpo}`);
+    throw new Error(`Foundry respondió ${res.status}`);
   }
   const data = (await res.json()) as ChatCompletionResponse;
   // El guardrail también puede cortar la respuesta del modelo

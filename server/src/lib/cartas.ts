@@ -15,9 +15,20 @@ interface CartaGuardada {
 // Las cartas se guardan SOLO en memoria y caducan a los 10 minutos.
 // No se escribe nada en disco.
 const TTL_MS = 10 * 60 * 1000;
+const MAX_CARTAS = 200; // tope para que no se pueda agotar la memoria
 const cartas = new Map<string, CartaGuardada>();
 
+export class CartasLlenas extends Error {
+  constructor() {
+    super("Demasiadas cartas en memoria");
+  }
+}
+
 export function guardarCarta(carta: Carta): string {
+  if (cartas.size >= MAX_CARTAS) {
+    purgarCaducadas();
+    if (cartas.size >= MAX_CARTAS) throw new CartasLlenas();
+  }
   const id = randomUUID();
   cartas.set(id, { carta, expira: Date.now() + TTL_MS, leida: false });
   return id;
@@ -46,7 +57,9 @@ export function obtenerCarta(id: unknown): Carta | null {
   return c.carta;
 }
 
-setInterval(() => {
+function purgarCaducadas(): void {
   const ahora = Date.now();
   for (const [id, c] of cartas) if (c.expira < ahora) cartas.delete(id);
-}, 60 * 1000).unref();
+}
+
+setInterval(purgarCaducadas, 60 * 1000).unref();
