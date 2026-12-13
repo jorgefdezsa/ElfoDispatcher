@@ -74,7 +74,8 @@ export async function santaSpeak(texto: string): Promise<Buffer> {
   );
 
   if (!res.ok) {
-    throw new Error(`Speech ${res.status}: ${await res.text()}`);
+    console.error(`Speech ${res.status}: ${await res.text()}`);
+    throw new Error(`Speech respondió ${res.status}`);
   }
   return Buffer.from(await res.arrayBuffer());
 }
