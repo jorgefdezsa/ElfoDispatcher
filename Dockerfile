@@ -1,5 +1,5 @@
 # Stage 1: build web and server
-FROM node:22-alpine AS build
+FROM node:25-alpine AS build
 WORKDIR /app
 
 COPY server/package*.json server/
@@ -16,7 +16,7 @@ ENV VITE_COPILOT_TOKEN_ENDPOINT=$VITE_COPILOT_TOKEN_ENDPOINT
 RUN npm run build --prefix server && npm run build --prefix web
 
 # Stage 2: runtime image with production dependencies only
-FROM node:22-alpine
+FROM node:25-alpine
 WORKDIR /app
 ENV NODE_ENV=production PORT=3001
 
